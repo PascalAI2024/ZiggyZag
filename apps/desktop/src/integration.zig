@@ -390,10 +390,10 @@ test "jsonUnescapeInto unescapes Windows backslashes in cwd" {
     // The shell emits Windows paths as JSON-escaped backslashes: C:\\Users\\foo
     // jsonStringValue returns the raw JSON body (with \\); jsonUnescapeInto
     // must convert each \\ pair back to a single backslash.
-    const raw = "C:\\\\Users\\\\pasca\\\\dev\\\\ZiggyZag";
+    const raw = "C:\\\\Users\\\\alice\\\\dev\\\\ZiggyZag";
     var dest: [260]u8 = undefined;
     const len = jsonUnescapeInto(&dest, raw);
-    try std.testing.expectEqualStrings("C:\\Users\\pasca\\dev\\ZiggyZag", dest[0..len]);
+    try std.testing.expectEqualStrings("C:\\Users\\alice\\dev\\ZiggyZag", dest[0..len]);
 }
 
 test "jsonUnescapeInto handles all common escapes" {
@@ -404,15 +404,15 @@ test "jsonUnescapeInto handles all common escapes" {
 
 test "jsonUnescapeInto round-trips a prompt.rendered cwd from Windows" {
     // Simulate the full path from the shell: appendJsonString encodes
-    // C:\Users\pasca\dev\ZiggyZag as "C:\\Users\\pasca\\dev\\ZiggyZag" in JSON.
-    // jsonStringValue returns the body between quotes: C:\\Users\\pasca\\dev\\ZiggyZag
+    // C:\Users\alice\dev\ZiggyZag as "C:\\Users\\alice\\dev\\ZiggyZag" in JSON.
+    // jsonStringValue returns the body between quotes: C:\\Users\\alice\\dev\\ZiggyZag
     // jsonUnescapeInto must yield the original path.
-    const payload = "{\"type\":\"prompt.rendered\",\"cwd\":\"C:\\\\Users\\\\pasca\\\\dev\\\\ZiggyZag\"}";
+    const payload = "{\"type\":\"prompt.rendered\",\"cwd\":\"C:\\\\Users\\\\alice\\\\dev\\\\ZiggyZag\"}";
     const raw_cwd = jsonStringValue(payload, "cwd").?;
-    // raw_cwd is C:\\Users\\pasca\\dev\\ZiggyZag (doubled backslashes — raw JSON)
+    // raw_cwd is C:\\Users\\alice\\dev\\ZiggyZag (doubled backslashes — raw JSON)
     var dest: [260]u8 = undefined;
     const len = jsonUnescapeInto(&dest, raw_cwd);
-    try std.testing.expectEqualStrings("C:\\Users\\pasca\\dev\\ZiggyZag", dest[0..len]);
+    try std.testing.expectEqualStrings("C:\\Users\\alice\\dev\\ZiggyZag", dest[0..len]);
 }
 
 test "reads simple JSON integer values" {

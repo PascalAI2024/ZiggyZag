@@ -34,3 +34,6 @@ bin/
 .idea/
 .vscode/
 *.code-workspace
+
+# local agent state
+.claude/
